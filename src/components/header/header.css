@@ -1,3 +1,8 @@
+.head1{
+  background: linear-gradient(270deg, #1a1a1a, #2b2b2b, #3a3a3a, #1a1a1a, #2e2e2e);
+  background-size: 1000% 1000%;
+  animation: gradientShift 15s ease infinite;
+}
 header {
     height: 100vh;
     padding-top: 4rem;

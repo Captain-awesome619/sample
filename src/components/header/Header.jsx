@@ -24,21 +24,21 @@ const Header = () => {
   }, []);
 
   return (
-    <div id="head">
+    <div id="head" className="head1">
       <header>
         <div className="container header__container">
           <div className="inner">
             {/* h5 slides in from top */}
-            <h5 ref={h5Ref}>Hello I'm</h5>
+            <h5 ref={h5Ref}>Hello</h5>
 
             {/* h1 slides in from left */}
             <h1 ref={h1Ref} className="multi">
-              Ogunsola Toluwalase
+            Your On-Demand Freelancer Agency
             </h1>
 
             {/* h6 slides in from right */}
             <h6 ref={h6Ref} className="text-light">
-              A <span className="text-l2">FrontEnd</span> Engineer
+               <span className="text-l2">We unite</span> top Freelancers <span className="text-l2">under</span> one roof, flexible,fast,escrow-protected.
             </h6>
           </div>
 

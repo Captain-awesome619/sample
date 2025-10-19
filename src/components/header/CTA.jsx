@@ -8,8 +8,8 @@ const CTA = () => {
  
     <div className='cta'>
 
-        <a href={CV}download className='btn' id='btn-light'>My Resume</a>
-        <a href="mailto:ogunsolatoluwalase@gmail.com" className='btn btn-primary' id='btn-light'>Contact Me</a>
+        <div className='btn' id='btn-light'>Start Your Project</div>
+        <div className='btn btn-primary' id='btn-light'>Apply as Freelancer</div>
 
     </div>
     </div>
