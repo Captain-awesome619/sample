@@ -22,7 +22,7 @@ import IMG9 from "../../assets/flance.png"
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Slider from "react-slick";
-import Apk from "../../assets/application-fe0dec7c-59df-49d6-a3c1-a90af742034e.apk"
+
 import stableflow from "../../assets/stableflow.png"
 import IMG11 from '../../assets/safehood.png'
 import IMG12 from '../../assets/xtreme.png'
@@ -43,13 +43,7 @@ const data = [
     demo: 'https://www.xtrempay.com/'
 
   },
-  {
-    id: 8,
-    image: IMG8,
-    title: 'A downloadable APK for a full-stack Android mobile application that allows users to upload and watch videos. Built using React Native for a smooth and responsive user interface, Appwrite as the backend-as-a-service for seamless data management, and styled with NativeWind for Tailwind-like utility-based styling in React Native.',
-    github: 'https://github.com/Captain-awesome619/awesometube-mobile-App',
-    demo: Apk
-  },
+  
   {
     id: 10,
     image: IMG9,
