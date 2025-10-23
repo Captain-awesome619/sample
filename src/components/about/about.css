@@ -5,6 +5,7 @@
 }
 .about__me {
   width: 100%;
+ 
   aspect-ratio: 1/1;
   border-radius: 2rem;
   background: linear-gradient(
@@ -18,12 +19,13 @@
 }
 
 .about__me-image {
-  height: 100%;
-  width: 120%;
+  height: 70%;
+  width: 100%;
   border-radius: 2rem;
   overflow: hidden;
   transform: rotate(10deg);
   transition: var(--transition);
+
 }
 .about__me-image:hover {
   transform: rotate(0deg);
@@ -40,7 +42,7 @@
   border-radius: 1rem;
   padding: 2rem;
   text-align: center;
-  transition: var(--transition);
+ 
   cursor: pointer;
 }
 
@@ -48,6 +50,17 @@
   background: transparent;
   border-color: var(--color-primary-variant);
 }
+
+.casee-card{
+  background: var(--color-bg-variant);
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  padding: 2rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+
 .about__icon {
   color: var(--color-primary);
   font-size: 1.4rem;

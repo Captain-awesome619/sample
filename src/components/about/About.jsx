@@ -1,7 +1,7 @@
 "use client";
 import React, { useRef } from "react";
 import "./about.css";
-import ME from "../../assets/portpic.JPG";
+import ME from "../../assets/download (1).png";
 import { FaAward } from "react-icons/fa";
 import { SiBookstack } from "react-icons/si";
 import { gsap } from "gsap";
@@ -24,40 +24,41 @@ const About = () => {
       images: imp,
     },
     {
-      id: 1,
+      id: 2,
       title: "The anti-diet nutrition app.",
       subtitle:
         "Personalized, sustainable nutrition without restrictive dieting.",
       images: diet,
     },
     {
-      id: 1,
+      id: 3,
       title: "Order. Pay. Enjoy.",
       subtitle: "Seamless ordering and secure payments for on-demand delivery.",
       images: order,
     },
     {
-      id: 1,
+      id: 4,
       title: "Buy, sell or rent properties all across Romania",
       subtitle:
         "Comprehensive property listings with verified agents and smart search.",
       images: buy,
     },
     {
-      id: 1,
+      id: 5,
       title: "Your Unique Personal Assistant",
       subtitle:
         "AI-powered task automation, scheduling and reminders tailored to you.",
       images: assistant,
     },
     {
-      id: 1,
-      title: "RAn entirely new way to manage tasks for business",
+      id: 6,
+      title: "An entirely new way to manage tasks for business",
       subtitle:
         "Drone imagery pipeline for photogrammetry and accurate 3D reconstruction.",
       images: alternate,
     },
   ];
+
   const aboutRef = useRef(null);
   const imgRef = useRef(null);
   const cardsRef = useRef(null);
@@ -66,7 +67,7 @@ const About = () => {
 
   useGSAP(() => {
     const ctx = gsap.context(() => {
-      // Image slides in from left
+      // 👇 Image slides in from left
       gsap.from(imgRef.current, {
         x: -100,
         opacity: 0,
@@ -78,20 +79,60 @@ const About = () => {
         },
       });
 
-      // Cards slide in from right
-      gsap.from(cardsRef.current, {
-        x: 100,
+      // 👇 Animate each about__card (slide up + fade in)
+      const cards = gsap.utils.toArray(".about__card");
+      cards.forEach((card) => {
+        const icon = card.querySelector(".about__icon");
+        const title = card.querySelector("h5");
+        const small = card.querySelector("small");
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: card,
+            start: "top 85%",
+            toggleActions: "play none none none",
+          },
+        });
+
+        tl.from(card, {
+          y: 60,
+          opacity: 0,
+          duration: 0.8,
+          ease: "power3.out",
+        })
+          .from(icon, { y: 20, opacity: 0, duration: 0.4 }, "-=0.3")
+          .from(title, { y: 20, opacity: 0, duration: 0.4 }, "-=0.2")
+          .from(small, { y: 20, opacity: 0, duration: 0.4 }, "-=0.2");
+      });
+
+      // 👇 Animate case study top and bottom cards
+      gsap.from(".casee-card:nth-child(-n+3)", {
+        y: -80,
         opacity: 0,
-        duration: 1,
+        duration: 1.5,
+        stagger: 0.2,
         ease: "power3.out",
         scrollTrigger: {
-          trigger: cardsRef.current,
+          trigger: ".casee-card:nth-child(1)",
           start: "top 85%",
           toggleActions: "play none none none",
         },
       });
 
-      // Paragraph slides in from right slightly after cards
+      gsap.from(".casee-card:nth-child(n+4)", {
+        y: 80,
+        opacity: 0,
+        duration: 1.5,
+        stagger: 0.2,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".casee-card:nth-child(4)",
+          start: "top 85%",
+          toggleActions: "play none none none",
+        },
+      });
+
+     
       gsap.from(paragraphRef.current, {
         x: 100,
         opacity: 0,
@@ -100,11 +141,9 @@ const About = () => {
         scrollTrigger: {
           trigger: paragraphRef.current,
           start: "top 90%",
-          toggleActions: "play none none none",
         },
       });
 
-      // Button slides in from right last
       gsap.from(buttonRef.current, {
         x: 100,
         opacity: 0,
@@ -113,7 +152,6 @@ const About = () => {
         scrollTrigger: {
           trigger: buttonRef.current,
           start: "top 95%",
-          toggleActions: "play none none none",
         },
       });
     }, aboutRef);
@@ -123,26 +161,23 @@ const About = () => {
 
   return (
     <section id="about" ref={aboutRef}>
-      {/* <h5>Get To Know</h5>
-      <h2>About Me</h2> */}
-
       <div className="container about__container">
         {/* 👇 Slides from left */}
         <div className="about__me" ref={imgRef}>
           <div className="about__me-image">
-            <img loading="lazy" src={ME} alt="me" />
+         
           </div>
         </div>
 
-        {/* 👇 Slides from right */}
+        {/* 👇 Cards with internal sequential animation */}
         <div className="about__content">
           <div className="about__cards" ref={cardsRef}>
             <article className="about__card">
               <FaAward className="about__icon" />
-              <h5> Transparent Workflows</h5>
+              <h5>Transparent Workflows</h5>
               <small>
                 Clear, trackable processes that let you see every step of your
-                project in real time
+                project in real time.
               </small>
             </article>
 
@@ -154,6 +189,7 @@ const About = () => {
                 verified experience.
               </small>
             </article>
+
             <article className="about__card">
               <SiBookstack className="about__icon" />
               <h5>Fast Turnaround</h5>
@@ -162,6 +198,7 @@ const About = () => {
                 reliability.
               </small>
             </article>
+
             <article className="about__card">
               <FaAward className="about__icon" />
               <h5>Escrow Secured</h5>
@@ -171,55 +208,16 @@ const About = () => {
               </small>
             </article>
           </div>
-
-          {/* <p ref={paragraphRef}>
-            Hello! My name is Ogunsola Toluwalase, and I'm a passionate
-            Front-End Engineer specializing in crafting responsive web and
-            mobile applications as well as modern landing pages. I have a strong
-            understanding of front-end frameworks, API integration, and content
-            management platforms like GraphCMS and Sanity.io. My expertise lies
-            in building intuitive, user-friendly interfaces that deliver
-            exceptional user experiences. I would be thrilled to bring my skills
-            and creativity to your team and collaborate on impactful projects. I
-            look forward to the opportunity to work with you!
-          </p> */}
-
-          {/* <a
-            href="https://blog-mnvj.onrender.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-primary"
-            ref={buttonRef}
-          >
-            Check my AI powered Blog!
-          </a> */}
         </div>
       </div>
-      <div
-        style={{
-          marginTop: 100,
-        }}
-      >
-        <div
-          style={{
-            textAlign: "center",
-          }}
-        >
-          <h5
-            style={{
-              fontSize: 15,
-            }}
-          >
-            Portfolio
-          </h5>
-          <h3
-            style={{
-              fontSize: 20,
-            }}
-          >
-            Case Studies
-          </h3>
+
+      {/* 👇 Portfolio Section */}
+      <div style={{ marginTop: 100 }}>
+        <div style={{ textAlign: "center" }}>
+          <h5 style={{ fontSize: 15 }}>Portfolio</h5>
+          <h3 style={{ fontSize: 20 }}>Case Studies</h3>
         </div>
+
         <div
           style={{
             width: "80%",
@@ -233,9 +231,8 @@ const About = () => {
           className="case-studies-grid"
         >
           {AboutData.map((item, index) => (
-            <article className="about_card" key={index}>
+            <article className="casee-card" key={index}>
               <img src={item.images} alt={item.title} loading="lazy" />
-
               <h5
                 style={{
                   fontSize: 18,
@@ -251,13 +248,12 @@ const About = () => {
                   paddingLeft: 10,
                   paddingBottom: 40,
                 }}
-                className=" mt-[10px]"
               >
                 <p
                   style={{
                     fontSize: 12,
                   }}
-                  className=" text-[9px]"
+                  className="text-[9px]"
                 >
                   {item.subtitle}
                 </p>
