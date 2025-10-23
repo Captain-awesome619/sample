@@ -15,7 +15,9 @@ const Header = () => {
   const ctaRef = useRef(null);
 
   useGSAP(() => {
-    const tl = gsap.timeline({ defaults: { opacity: 0, duration: 1.5, ease: "power3.out" } });
+    const tl = gsap.timeline({
+      defaults: { opacity: 0, duration: 1.5, ease: "power3.out" },
+    });
 
     tl.from(h5Ref.current, { y: -50 }) // from top
       .from(h1Ref.current, { x: -100 }, "-=0.5") // from left
@@ -33,12 +35,14 @@ const Header = () => {
 
             {/* h1 slides in from left */}
             <h1 ref={h1Ref} className="multi">
-            Your On-Demand Freelancer Agency
+              Your On-Demand Freelancer Agency
             </h1>
 
             {/* h6 slides in from right */}
             <h6 ref={h6Ref} className="text-light">
-               <span className="text-l2">We unite</span> top Freelancers <span className="text-l2">under</span> one roof, flexible,fast,escrow-protected.
+              <span className="text-l2">We unite</span> top Freelancers{" "}
+              <span className="text-l2">under</span> one roof,
+              flexible,fast,escrow-protected.
             </h6>
           </div>
 
